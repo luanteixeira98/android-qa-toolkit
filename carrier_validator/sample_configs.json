@@ -1,0 +1,6 @@
+[
+  {"plmn": "72411", "nome": "Operadora A", "volte": true,  "vowifi": true,  "vonr": false},
+  {"plmn": "7240",  "nome": "Operadora B", "volte": true,  "vowifi": false, "vonr": false},
+  {"plmn": "72405", "nome": "Operadora C", "volte": false, "vowifi": true,  "vonr": true},
+  {"plmn": "72406", "nome": "Operadora D", "volte": "sim", "vowifi": true}
+]
