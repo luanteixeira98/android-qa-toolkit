@@ -12,9 +12,9 @@ def gerar_modelo(caminho):
     wb = Workbook()
     ws = wb.active
     ws.title = "Casos"
-    ws.append(["ID", "Descrição", "Pacote", "Rótulo esperado", "Versão mínima"])
-    ws.append(["TC001", "Android Settings package installed", "com.android.settings", "", ""])
-    ws.append(["TC002", "Client app installed and up to date", "com.example.client", "", "2.0.0"])
+    ws.append(["ID", "Descrição", "Pacote", "Versão mínima"])
+    ws.append(["TC001", "Android Settings package installed", "com.android.settings", ""])
+    ws.append(["TC002", "Client app installed and up to date", "com.example.client", "2.0.0"])
     wb.save(caminho)
 
 
@@ -41,7 +41,6 @@ def ler_casos(caminho):
             "id": caso_id,
             "descricao": reg.get("Descrição") or "",
             "pacote": pacote,
-            "rotulo": reg.get("Rótulo esperado") or None,
             "versao_minima": str(reg["Versão mínima"]) if reg.get("Versão mínima") else None,
         })
     return casos

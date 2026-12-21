@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from .device import AdbError, listar_dispositivos, resumo_dispositivo
-from .logs import classificar_logcat, coletar_logcat
+from .logs import DEFAULT_BUFFERS, classificar_logcat, coletar_logcat
 
 
 def main(argv=None):
@@ -17,7 +17,7 @@ def main(argv=None):
     info.add_argument("--serial", required=True)
     logs = sub.add_parser("logcat", help="Collect Logcat and create a small error summary")
     logs.add_argument("--serial", required=True)
-    logs.add_argument("--buffer", default="main")
+    logs.add_argument("--buffer", default=DEFAULT_BUFFERS)
     logs.add_argument("--out", default="reports/logcat.txt")
     args = parser.parse_args(argv)
     try:

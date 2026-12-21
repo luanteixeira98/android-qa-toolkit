@@ -132,7 +132,7 @@ python -m android_e2e.runner casos.xlsx --all-devices --appium
 ### Logcat diagnostics
 
 ```bash
-python -m android_e2e.cli logcat --serial YOUR_SERIAL --buffer main --out reports/logcat.txt
+python -m android_e2e.cli logcat --serial YOUR_SERIAL --out reports/logcat.txt
 ```
 
 ### Carrier configuration validator

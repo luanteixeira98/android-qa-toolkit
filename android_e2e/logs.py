@@ -7,6 +7,9 @@ from pathlib import Path
 
 from .device import adb
 
+# ANRs vao para "system" e crashes tambem para "crash"; so "main" perde eventos.
+DEFAULT_BUFFERS = "main,system,crash"
+
 ERROR_PATTERNS = {
     "fatal_exception": re.compile(r"FATAL EXCEPTION", re.IGNORECASE),
     "anr": re.compile(r"ANR in |Application Not Responding", re.IGNORECASE),
@@ -26,7 +29,7 @@ def classificar_logcat(texto: str) -> dict:
     }
 
 
-def coletar_logcat(destino: str | Path, serial: str, buffer: str = "main") -> Path:
+def coletar_logcat(destino: str | Path, serial: str, buffer: str = DEFAULT_BUFFERS) -> Path:
     """Capture a Logcat buffer from a specific device into a UTF-8 text file."""
     content = adb(["logcat", "-d", "-b", buffer, "-v", "threadtime"], serial=serial, timeout=60)
     path = Path(destino)

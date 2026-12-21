@@ -26,7 +26,10 @@ def versao_em_tupla(texto):
 
 
 def versao_ok(atual, minima):
-    return versao_em_tupla(atual) >= versao_em_tupla(minima)
+    a, m = versao_em_tupla(atual), versao_em_tupla(minima)
+    tamanho = max(len(a), len(m))
+    # completa com zeros para que "2.0" seja igual a "2.0.0"
+    return a + (0,) * (tamanho - len(a)) >= m + (0,) * (tamanho - len(m))
 
 
 def esperar_tela_configuracoes(driver, tempo=6):

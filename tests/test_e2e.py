@@ -28,6 +28,8 @@ def test_versao_compara_como_numero_e_nao_como_texto():
     assert runner.versao_ok("2.10.0", "2.9.0")        # como texto, "2.10" < "2.9" (errado!)
     assert not runner.versao_ok("1.9.9", "2.0.0")
     assert runner.versao_ok("2.0.0-beta", "2.0.0")
+    assert runner.versao_ok("2.0", "2.0.0")
+    assert not runner.versao_ok("2.0", "2.0.1")
 
 
 def test_excel_ida_e_volta(tmp_path):
@@ -54,7 +56,7 @@ def _falsos(monkeypatch, instalado=True, versao="2.10.1"):
     monkeypatch.setattr(runner.time, "sleep", lambda s: None)
 
 
-CASO = {"id": "TC9", "descricao": "", "pacote": "com.x", "rotulo": None, "versao_minima": "2.0.0"}
+CASO = {"id": "TC9", "descricao": "", "pacote": "com.x", "versao_minima": "2.0.0"}
 
 
 def test_pass(monkeypatch, tmp_path):

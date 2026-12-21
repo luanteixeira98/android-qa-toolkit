@@ -27,7 +27,7 @@ appium driver doctor uiautomator2
 Run the Appium session smoke test against each attached device:
 
 ```bash
-python scripts/run_device_matrix.py
+python -m scripts.run_device_matrix
 ```
 
 The matrix runner executes devices sequentially, not in parallel, to avoid Appium UiAutomator2 system-port collisions. Parallel execution can be added later with dedicated per-device ports.
